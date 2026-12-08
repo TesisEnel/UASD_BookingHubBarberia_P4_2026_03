@@ -57,8 +57,10 @@ public class UsuarioService(
     {
         await using var contexto = await contextFactory.CreateDbContextAsync();
         var correo = email.Trim().ToLower();
+#pragma warning disable CA1862 // The StringComparison overload cannot be translated in an EF Core query.
         return await contexto.Usuarios
             .AnyAsync(u => u.Email.ToLower() == correo && u.UsuarioId != usuarioId);
+#pragma warning restore CA1862
     }
 
     private async Task<bool> Insertar(UsuarioDto usuarioDto)
@@ -140,9 +142,11 @@ public class UsuarioService(
 
         await using var contexto = await contextFactory.CreateDbContextAsync();
         var correo = login.Email.Trim().ToLower();
+#pragma warning disable CA1862 // The StringComparison overload cannot be translated in an EF Core query.
         var usuario = await contexto.Usuarios
             .Include(u => u.Rol)
             .FirstOrDefaultAsync(u => u.Email.ToLower() == correo);
+#pragma warning restore CA1862
 
         if (usuario is null || !usuario.Activo)
             return fallo;
