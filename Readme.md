@@ -20,7 +20,7 @@
 |---|---|---|
 | **BookingHub.API** | ASP.NET Core, EF Core y SQL Server | API HTTP, autenticación, reglas de negocio y persistencia. |
 | **BookingHub.Blazor** | Blazor WebAssembly | Catálogo, registro, reservas, consulta de citas, recuperación y pantallas de agenda. |
-| **BookingHub.WinForms** | Windows Forms | Operación de recepción: agenda, caja, cobros, clientes, catálogo, personal, horarios y reportes. |
+| **BookingHub.WinForms** | Windows Forms | Operación de recepción: agenda, caja, cobros, clientes, catálogo, personal, horarios y reportes. La interfaz se diseñó manualmente en el diseñador de Visual Studio (archivos `.Designer.cs`). |
 | **CerquilloApp** | Kotlin, Jetpack Compose y Retrofit | Registro y reservas de clientes, consulta de citas y agenda del barbero. La app cifra la sesión y la caché local con Android Keystore. |
 
 La documentación específica para configurar y probar Android está en [`src/BookingHub.Android/README.md`](src/BookingHub.Android/README.md).
@@ -30,7 +30,7 @@ La documentación específica para configurar y probar Android está en [`src/Bo
 La solución organiza el backend en capas:
 
 - **Domain** contiene las entidades y conceptos centrales del negocio.
-- **Application** contiene servicios, casos de uso, DTOs y la abstracción de persistencia que utiliza la aplicación.
+- **Application** contiene servicios, casos de uso, DTOs y la abstracción de persistencia que utiliza la aplicación. Todos los servicios de la capa de negocio implementan `aplicada1.IServiceResult` para estandarizar las respuestas.
 - **Infrastructure** implementa la persistencia con EF Core y SQL Server, además de los scripts de base de datos.
 - **API** compone las capas anteriores, expone los controladores y configura autenticación, CORS y documentación HTTP.
 - **Blazor**, **WinForms** y **Android** son clientes que se comunican con la API.
@@ -128,7 +128,7 @@ Los APK se generan bajo `app\build\outputs\apk\`. El workflow de Android valida 
 
 ## CI y calidad
 
-- **Build solution** restaura, compila y ejecuta las pruebas .NET en los cambios dirigidos a `main`.
+- **Build solution** restaura, compila, ejecuta las pruebas .NET con cobertura y lanza el análisis de SonarCloud en cada push y pull request hacia `main`.
 - **Android build** compila las variantes Android Debug y Release.
 - La API y Blazor tienen workflows separados para despliegue en Azure, configurados mediante secretos de GitHub.
 - SonarCloud analiza la calidad del código. Consulta el [panel del proyecto](https://sonarcloud.io/project/overview?id=Wilmert12_ProyectoFinal_BookingHubBarberia_P4) para ver el estado y las métricas actuales.
