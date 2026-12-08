@@ -20,7 +20,7 @@ public sealed class CitaDetalleTests : IDisposable
         _ceraId = _baseDeDatos.CrearItem("Cera Mate", 10m, esServicio: false);
     }
 
-    private CitaDto NuevaCita(params CitaDetalleDto[] detalles) => new()
+    private static CitaDto NuevaCita(params CitaDetalleDto[] detalles) => new()
     {
         ClienteId = 1,
         BarberoId = 1,
